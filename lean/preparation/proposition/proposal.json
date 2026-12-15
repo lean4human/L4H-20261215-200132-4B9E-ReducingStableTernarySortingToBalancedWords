@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$ |x| $ is a power of $ 2 $",
+      "id": "length",
+      "lean_fragment": "∃ k : ℕ, x.length = 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly half the entries are $ 2 $",
+      "id": "half",
+      "lean_fragment": "2 * x.count 2 = x.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It suffices to compute $ f(x) $",
+      "id": "suffices",
+      "lean_fragment": "small474 nice474 stable474 → small474 (fun _ => True) stable474",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-105769d25d3ab9a1eb01cf3324de021d24370541",
+  "reading": {
+    "en": {
+      "contribution": "The implication isolates which input lengths and symbol counts suffice to settle the linear size question.",
+      "credit": "Kenneth W. Regan states this restriction on Open Problem Garden and gives a counting reduction in Theorem Three of his essay.",
+      "motivation": "The number of twos is unknown before evaluation. Padding has to work with fixed wiring for every word at a given length.",
+      "statement": "Let $f$ keep all zeros and ones in their original relative order and move all twos to the end. Suppose there is a constant $c$ such that for every $N=2^k$ with $k\\ge 0$, a circuit of size at most $cN$ computes $f$ on all words of length $N$ with exactly $N/2$ twos. Then there is a constant $C$ such that for every $n\\ge 0$, a circuit of size at most $Cn$ computes $f$ on all ternary words of length $n$.",
+      "title": "Reducing stable ternary sorting to balanced words"
+    },
+    "zh": {
+      "contribution": "该归约确定了只需研究哪些输入长度和符号计数就能回答线性规模问题。",
+      "credit": "Kenneth W. Regan 在 Open Problem Garden 上提出这一限制，并在文章的第三条定理中给出计数归约。",
+      "motivation": "计算前并不知道二的数量。同一长度的所有串必须共用固定的补位电路。",
+      "statement": "设 $f$ 保持零和一的相对顺序，把所有二移到末尾。假设存在常数 $c$，使每个 $N=2^k$（$k\\ge 0$）都有一个规模至多为 $cN$ 的电路，对所有长为 $N$ 且恰含 $N/2$ 个二的串计算 $f$。则存在常数 $C$，使每个 $n\\ge 0$ 都有一个规模至多为 $Cn$ 的电路，对所有长为 $n$ 的三元串计算 $f$。",
+      "title": "把三元串稳定排序归约到平衡输入"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-200132-4B9E-ReducingStableTernarySortingToBalancedWords",
+  "review_scope": {
+    "boundary_cases": "Length one has no balanced inputs. For lengths outside the promise an empty gate list with n zero outputs meets the structural conditions. Empty input has empty output.",
+    "correspondence": {
+      "conclusion": "The consequent provides a new size constant independent of the input length.",
+      "correspondence": "A finite list of binary trit tables with wire numbers is an acyclic circuit in topological order. Every missing reference can be replaced by the same constant zero. This is equivalent for linear size to a complete bounded fan-in Boolean basis. Encode a trit by two bits and implement each fixed table by a constant number of gates. Conversely use trit gates on the Boolean subalphabet with constant cost per symbol for encoding and decoding. Inputs and outputs cost at most linear overhead. At zero length use empty lists.",
+      "definitions": "The length is a power of two and twice the count of twos equals that length. The recursion pushes twos to the end and preserves the other entries.",
+      "hypotheses": "Only correctness is conditional on the promise. At every permitted length the circuit is fixed before seeing the word.",
+      "reviewer": "site-review-bF81r4Uu6cz4IQYIeMy6PsugSkVVIIAQixD1Xlu41ho",
+      "scope": "Only sufficiency for linear size is asserted. There is no claim about a particular number of calls or a sharper size function.",
+      "source_statement": "Let $f$ keep all zeros and ones in their original relative order and move all twos to the end. Suppose there is a constant $c$ such that for every $N=2^k$ with $k\\ge 0$, a circuit of size at most $cN$ computes $f$ on all words of length $N$ with exactly $N/2$ twos. Then there is a constant $C$ such that for every $n\\ge 0$, a circuit of size at most $Cn$ computes $f$ on all ternary words of length $n$."
+    },
+    "dependencies": "Natural numbers, lists over the three symbols, and evaluation of a finite sequence of gates.",
+    "domains": "All ternary words under the stated promise, then all ternary words without a promise.",
+    "nonvacuity": "The input 12 of length two meets the promise, as does 2012 of length four.",
+    "preparer": "site-publication-105769d25d3ab9a1eb01cf3324de021d24370541",
+    "reviewer": "site-review-bF81r4Uu6cz4IQYIeMy6PsugSkVVIIAQixD1Xlu41ho",
+    "source_sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287",
+    "target_digest": "7a3895030d568ce98239d25c0235496607163b6ebe98386a978b2166f7b643b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenneth W. Regan"
+    ],
+    "locator": "Open Problem Garden, node 474, Discussion, power of two restriction",
+    "path": "README.md",
+    "prior_credit": "Kenneth W. Regan states this restriction on Open Problem Garden and gives a counting reduction in Theorem Three of his essay.",
+    "revision": "105769d25d3ab9a1eb01cf3324de021d24370541",
+    "sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287"
+  },
+  "source_digest": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287",
+  "sources": {
+    "README.md": {
+      "sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\n\ndef run474 (gs : List ((Fin 3 → Fin 3 → Fin 3) × ℕ × ℕ)) (out : List ℕ)\n    (x : List (Fin 3)) : List (Fin 3) :=\n  let v := gs.foldl (fun w g =>\n    w ++ [g.1 (w.getD g.2.1 0) (w.getD g.2.2 0)]) x\n  out.map (fun j => v.getD j 0)\n\ndef small474 (P : List (Fin 3) → Prop) (f : List (Fin 3) → List (Fin 3)) : Prop :=\n  ∃ c : ℕ, ∀ n : ℕ, ∃ (gs : List ((Fin 3 → Fin 3 → Fin 3) × ℕ × ℕ)) (out : List ℕ),\n    gs.length ≤ c * n ∧ out.length = n ∧\n    ∀ x : List (Fin 3), x.length = n → P x → run474 gs out x = f x\n\ndef stable474 : List (Fin 3) → List (Fin 3)\n  | [] => []\n  | a :: x => if a = 2 then stable474 x ++ [2] else a :: stable474 x\n\ndef nice474 (x : List (Fin 3)) : Prop :=\n  (∃ k : ℕ, x.length = 2 ^ k) ∧ 2 * x.count 2 = x.length\n\ndef wishpool_target_prop : Prop :=\n  small474 nice474 stable474 → small474 (fun _ => True) stable474\n",
+    "state": "preparing",
+    "target_digest": "7a3895030d568ce98239d25c0235496607163b6ebe98386a978b2166f7b643b7"
+  },
+  "target_id": "proposition"
+}
