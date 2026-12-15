@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零次幂为一，但一个符号无法恰有半数为二。",
+      "clause": "length",
+      "conclusion": "前件在幂长度以外没有正确性负担，后件没有限制。",
+      "definitions": "长度从输入列表读取，幂指数可以依赖该长度。",
+      "dependencies": "非幂长度可以选零门和全零索引表来满足规模与长度。",
+      "hypotheses": "条件还与二的个数限制合取，不能只检验长度。",
+      "nonvacuity": "长度二的一二同时满足幂长度和精确半数条件。",
+      "quantifiers": "指数取全体自然数，对每个输入长度检查是否为二的幂。",
+      "scope_and_credit": "来自所引定理的特殊长度，不限于单个幂次。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一位无解，二位要求一个二，零位被幂长度排除。",
+      "clause": "half",
+      "conclusion": "满足条件的原词均要稳定排序，位置没有附加约束。",
+      "definitions": "计数翻倍与长度作自然数等式，避免向下取整。",
+      "dependencies": "列表计数按三元型相等判别，零和一均不计入。",
+      "hypotheses": "该等式和长度限制共同决定前件须计算哪些词。",
+      "nonvacuity": "四位中两处为二的任意排列都能触发计算要求。",
+      "quantifiers": "对每个输入分别统计等于二的那些位置的总数。",
+      "scope_and_credit": "与原文恰好一半一致，未放宽为至多或至少。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零长度单独取空电路，正长度可扩到不超过四倍。",
+      "clause": "suffices",
+      "conclusion": "从受限族推出一般族，方向与第三条定理相同。",
+      "definitions": "两边用同一个稳定函数和同一套二输入门语义。",
+      "dependencies": "计数可提供保留长度，补串排序后按该边界恢复原输出。",
+      "hypotheses": "假设有全部承诺输入的线性族，不假设任意输入已解。",
+      "nonvacuity": "任意正长度的词可借互补标记和等量补符变成平衡词。",
+      "quantifiers": "前件存在受限族，后件另取统一常数覆盖每个自然数长度。",
+      "scope_and_credit": "只取所引归约在线性规模下的结论，未无条件断言存在。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bec602f61c9e313aa374f939c90e530289b7f3b6fb8a9bb8a01dc54b83b4e202",
+  "repository": "lean4human/L4H-20261215-200132-4B9E-ReducingStableTernarySortingToBalancedWords",
+  "reviewer_operation": "site-review-bF81r4Uu6cz4IQYIeMy6PsugSkVVIIAQixD1Xlu41ho",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文声称只需解决二的幂长度且恰半为二的情形。前件仍量化全部长度，但无符合条件的输入时可取零门和等长输出表，故与只在指定长度上提供族等价。后件允许重新选择统一常数，包含所有词和零长度。",
+  "source_digest": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287",
+  "target_id": "proposition"
+}
