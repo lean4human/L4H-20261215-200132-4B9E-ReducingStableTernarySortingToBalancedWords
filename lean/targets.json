@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "7a3895030d568ce98239d25c0235496607163b6ebe98386a978b2166f7b643b7",
-      "source": {
-        "revision": "105769d25d3ab9a1eb01cf3324de021d24370541",
-        "path": "README.md",
-        "sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287",
-        "authors": [
-          "Kenneth W. Regan"
-        ],
-        "locator": "Open Problem Garden, node 474, Discussion, power of two restriction",
-        "prior_credit": "Kenneth W. Regan states this restriction on Open Problem Garden and gives a counting reduction in Theorem Three of his essay."
-      },
       "reading": {
         "en": {
           "statement": "Let $f$ keep all zeros and ones in their original relative order and move all twos to the end. Suppose there is a constant $c$ such that for every $N=2^k$ with $k\\ge 0$, a circuit of size at most $cN$ computes $f$ on all words of length $N$ with exactly $N/2$ twos. Then there is a constant $C$ such that for every $n\\ge 0$, a circuit of size at most $Cn$ computes $f$ on all ternary words of length $n$.",
@@ -35,7 +23,43 @@
           "title": "把三元串稳定排序归约到平衡输入",
           "value": "该归约确定了只需研究哪些输入长度和符号计数就能回答线性规模问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Length one has no balanced inputs. For lengths outside the promise an empty gate list with n zero outputs meets the structural conditions. Empty input has empty output.",
+        "correspondence": {
+          "conclusion": "The consequent provides a new size constant independent of the input length.",
+          "correspondence": "A finite list of binary trit tables with wire numbers is an acyclic circuit in topological order. Every missing reference can be replaced by the same constant zero. This is equivalent for linear size to a complete bounded fan-in Boolean basis. Encode a trit by two bits and implement each fixed table by a constant number of gates. Conversely use trit gates on the Boolean subalphabet with constant cost per symbol for encoding and decoding. Inputs and outputs cost at most linear overhead. At zero length use empty lists.",
+          "definitions": "The length is a power of two and twice the count of twos equals that length. The recursion pushes twos to the end and preserves the other entries.",
+          "hypotheses": "Only correctness is conditional on the promise. At every permitted length the circuit is fixed before seeing the word.",
+          "reviewer": "site-review-bF81r4Uu6cz4IQYIeMy6PsugSkVVIIAQixD1Xlu41ho",
+          "scope": "Only sufficiency for linear size is asserted. There is no claim about a particular number of calls or a sharper size function.",
+          "source_statement": "Let $f$ keep all zeros and ones in their original relative order and move all twos to the end. Suppose there is a constant $c$ such that for every $N=2^k$ with $k\\ge 0$, a circuit of size at most $cN$ computes $f$ on all words of length $N$ with exactly $N/2$ twos. Then there is a constant $C$ such that for every $n\\ge 0$, a circuit of size at most $Cn$ computes $f$ on all ternary words of length $n$."
+        },
+        "dependencies": "Natural numbers, lists over the three symbols, and evaluation of a finite sequence of gates.",
+        "domains": "All ternary words under the stated promise, then all ternary words without a promise.",
+        "evidence": {
+          "audit_sha256": "a77a704c84a96068e8bf403d09264ea55a97188beea597735143bb01a63a9b14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bec602f61c9e313aa374f939c90e530289b7f3b6fb8a9bb8a01dc54b83b4e202"
+        },
+        "nonvacuity": "The input 12 of length two meets the promise, as does 2012 of length four.",
+        "preparer": "site-publication-105769d25d3ab9a1eb01cf3324de021d24370541",
+        "reviewer": "site-review-bF81r4Uu6cz4IQYIeMy6PsugSkVVIIAQixD1Xlu41ho",
+        "source_sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287",
+        "target_digest": "7a3895030d568ce98239d25c0235496607163b6ebe98386a978b2166f7b643b7"
+      },
+      "source": {
+        "authors": [
+          "Kenneth W. Regan"
+        ],
+        "locator": "Open Problem Garden, node 474, Discussion, power of two restriction",
+        "path": "README.md",
+        "prior_credit": "Kenneth W. Regan states this restriction on Open Problem Garden and gives a counting reduction in Theorem Three of his essay.",
+        "revision": "105769d25d3ab9a1eb01cf3324de021d24370541",
+        "sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287"
+      },
+      "state": "ready",
+      "target_digest": "7a3895030d568ce98239d25c0235496607163b6ebe98386a978b2166f7b643b7"
     }
   }
 }
