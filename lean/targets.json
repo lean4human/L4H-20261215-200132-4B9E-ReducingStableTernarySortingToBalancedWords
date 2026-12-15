@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-200132-4B9E-ReducingStableTernarySortingToBalancedWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7a3895030d568ce98239d25c0235496607163b6ebe98386a978b2166f7b643b7",
+      "source": {
+        "revision": "105769d25d3ab9a1eb01cf3324de021d24370541",
+        "path": "README.md",
+        "sha256": "3e28c2d1f31eb24f8c44894500bb05b9ea04eb57d50c53e7f038ba97f1fa3287",
+        "authors": [
+          "Kenneth W. Regan"
+        ],
+        "locator": "Open Problem Garden, node 474, Discussion, power of two restriction",
+        "prior_credit": "Kenneth W. Regan states this restriction on Open Problem Garden and gives a counting reduction in Theorem Three of his essay."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $f$ keep all zeros and ones in their original relative order and move all twos to the end. Suppose there is a constant $c$ such that for every $N=2^k$ with $k\\ge 0$, a circuit of size at most $cN$ computes $f$ on all words of length $N$ with exactly $N/2$ twos. Then there is a constant $C$ such that for every $n\\ge 0$, a circuit of size at most $Cn$ computes $f$ on all ternary words of length $n$.",
+          "title": "Reducing stable ternary sorting to balanced words",
+          "value": "The implication isolates which input lengths and symbol counts suffice to settle the linear size question."
+        },
+        "zh": {
+          "statement": "设 $f$ 保持零和一的相对顺序，把所有二移到末尾。假设存在常数 $c$，使每个 $N=2^k$（$k\\ge 0$）都有一个规模至多为 $cN$ 的电路，对所有长为 $N$ 且恰含 $N/2$ 个二的串计算 $f$。则存在常数 $C$，使每个 $n\\ge 0$ 都有一个规模至多为 $Cn$ 的电路，对所有长为 $n$ 的三元串计算 $f$。",
+          "title": "把三元串稳定排序归约到平衡输入",
+          "value": "该归约确定了只需研究哪些输入长度和符号计数就能回答线性规模问题。"
+        }
+      }
+    }
+  }
 }
